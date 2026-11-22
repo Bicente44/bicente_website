@@ -1,6 +1,12 @@
 pdf: /assets/pdfs/Vincent_Welbourne_Resume(S26).pdf
 
 experience:
+  - title: Junior Programmer
+    company: Health Canada
+    location: Ottawa ON
+    start: "2026-10"
+    end: "present"
+
   - title: Associate
     company: Hobby Hideaway
     location: Ottawa ON
@@ -24,7 +30,7 @@ education:
     school: Algonquin College
     location: Ottawa ON
     start: "2024-08"
-    end: "2027-08"
+    end: "2026-12"
     credential: Advanced College Diploma
   
   - degree: High school

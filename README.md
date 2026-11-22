@@ -1,32 +1,34 @@
 # bicente_website
 This is the web page for Vincent Welbourne's Portfolio  
-Access the website through: https://bicente44.github.io/bicente_website/  
+Access the website through: https://bicente44.ca  
 
 # Jekyll-Bootstrap
 Website created using Jekyll to build HTML and Markdown files, and using Bootstrap, CSS and JS
+
+# Run locally
+bundle exec jekyll serve
 
 # Contents
 ## Homepage
 - Intro/credentials
 - Tools I work with
+- Socials
+- Projects
 ## Resume
 - Resume PDF link
 - Experience tree
-- Tech stack showcase (Make more job oriented?)
+- Soft & Hard skills
 ## Projects
+- List of key projects
 ## About Me
 - A little bit of my story and goals
 
 ## TODO:
-- [x] Implement projects page
-- [x] Fix link to not show "/home.html" just '/home' to each page
-- [x] Add these skills (svgrepo): R, C++.
 - [ ] Improve home page (add boxes more information)
 - [ ] Fix mobile skill display being pushed to right in home
-- [ ] Make the skills section in resume more job oriented like soft and hard skills ?
+- [x] Make the skills section in resume more job oriented like soft and hard skills ?
 
 ## Ideas (in the works might not stay)
 - [ ] Language button (en-fra)
 - [ ] Add a box on top of the resume experience tree (match the other pages with a text box at top)
-- [ ] Make the landing intro "vincent welbourne" a click dropdown of my about me or a summary of it
 - [ ] Add on click event on tech logos to randomly show easter egg

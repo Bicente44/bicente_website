@@ -1,21 +1,21 @@
 project:
-  - title: vin - Text Editor
-    description: A custom text editor built in C with a focus on simplicity and efficiency.
-    techstack: C, Makefile
-    repolink: https://github.com/Bicente44/vin
-    image: /assets/projects/vin_text_editor.png
+  - title: Simba app
+    description: A tamagotchi Simba app, where you take care of a virtual Simba
+    techstack: Kotlin, Jetpack Compose, Multiplatform Settings
+    repolink: https://github.com/Bicente44/simba
+    image: /assets/projects/simba_app.jpg
 
-  - title: Portfolio Website
-    description: Bicente's website created with Jekyll
-    techstack: HTML, SCSS, JavaScript, Jekyll
-    repolink: https://github.com/Bicente44/bicente_website
-    image: /assets/projects/website_portfolio.jpg
-
-  - title: quiz_game
-    description: A simple quiz game in C
-    techstack: C, SQLite
-    repolink: https://github.com/Bicente44/quiz_game
-    image: /assets/projects/quiz_game.jpg
+  - title: BictoChat
+    description: In memory of the Pictochat on the DS, online serverless draw chatroom web site
+    techstack: GoLang, JavaScript, HTML, Google Cloud
+    repolink: https://github.com/Bicente44/bictochat
+    image: /assets/projects/bictochat.png
+ 
+  - title: Chainboard (ALGOHACKATHON-Spark2026)
+    description: Decentralized Social Media Platform on the Etherium Blockchain (Sepolia test branch). 
+    techstack: Solidity, JavaScript, Ethers.js, Tailwind.css
+    repolink: https://jaminleod.com/chainboard/
+    image: /assets/projects/chainboard.png
 
   - title: keylogger
     description: A keylogger to capture input made from a keyboard. Inspired by Daniel Hirsch. Cross compatable with Linux & Windows
@@ -23,28 +23,27 @@ project:
     repolink: https://github.com/Bicente44/keylogger
     image: /assets/projects/keylogger.png
 
+  - title: quiz_game
+    description: A simple quiz game in C
+    techstack: C, SQLite
+    repolink: https://github.com/Bicente44/quiz_game
+    image: /assets/projects/quiz_game.jpg
+
+  - title: vin - Text Editor
+    description: A custom text editor built in C with a focus on simplicity and efficiency.
+    techstack: C
+    repolink: https://github.com/Bicente44/vin
+    image: /assets/projects/vin_text_editor.png
+
   - title: blackjack_vw
     description: Vincent's interpretation of BlackJack made in Java (To Be Finished)
     techstack: Java
     repolink: https://github.com/Bicente44/blackjack_vw
     image: /assets/projects/blackjack_vw.jpg
 
-  - title: Chainboard (ALGOHACKATHON-Spark2026)
-    description: Decentralized Social Media Platform on the Etherium BloackChain (Sepolia test branch). 
-    techstack: Solidity, JavaScript, Ethers.js, Tailwind.css
-    repolink: https://jaminleod.com/chainboard/
-    image: /assets/projects/chainboard.png
-
-  - title: BictoChat
-    description: In memory of the Pictochat on the DS, online serverless draw chatroom web site
-    techstack: GoLang, JavaScript, HTML, Google Cloud functions
-    repolink: https://github.com/Bicente44/bictochat
-    image: /assets/projects/bictochat.png
-
-  - title: Simba app
-    description: A tamagotchi Simba app, where you take care of a virtual Simba
-    techstack: Kotlin, Jetpack Compose, Multiplatform Settings
-    repolink: https://github.com/Bicente44/simba
-    image: /assets/projects/simba_app.jpg
-
+  - title: Portfolio Website
+    description: Bicente's website created with Jekyll
+    techstack: HTML, SCSS, JavaScript, Jekyll
+    repolink: https://github.com/Bicente44/bicente_website
+    image: /assets/projects/website_portfolio.jpg
 

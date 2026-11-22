@@ -27,7 +27,14 @@
 }
 
 // Timeline Wrapper
+// Every horizontal position in the tree comes from these values
 .timeline {
+  --lanes: 3; // work columns, updated by timeline.js
+  --card-gap: 1rem; // between work columns
+  --tree-gap: 3rem; // from the spine to the cards on each side
+  --card-width: calc((100% - (var(--lanes) - 1) * var(--card-gap) - 2 * var(--tree-gap)) / (var(--lanes) + 1));
+  --spine-right: calc(var(--card-width) + var(--tree-gap));
+
   position: relative;
   width: 100%;
   min-height: 900px;
@@ -36,11 +43,11 @@
 // Spine
 .timeline-spine {
   position: absolute;
-  left: 62.4%;
+  right: var(--spine-right);
   top: 0;
   bottom: 0;
   width: 2px;
-  transform: translateX(-50%);
+  transform: translateX(50%);
   background: linear-gradient(
     to bottom,
     transparent,
@@ -55,12 +62,9 @@
 // Year Markers
 .timeline-year {
   position: absolute;
-  left: 0;
-  right: 0;
+  right: var(--spine-right);
+  transform: translate(50%, -50%); // centered on the spine and on its date
   display: flex;
-  align-items: center;
-  justify-content: center;
-padding-left: 25%;
   z-index: 2;
 
   span {
@@ -71,7 +75,6 @@ padding-left: 25%;
     padding: 0.15rem 0.6rem;
     border: 1px solid #3f8cbf;
     border-radius: 20px;
-    z-index: 2;
   }
 }
 
@@ -81,7 +84,7 @@ padding-left: 25%;
   left: 0;
   top: 0;
   bottom: 0;
-  width: calc(65% - 2rem);
+  width: calc(100% - var(--card-width) - 2 * var(--tree-gap));
 }
 
 .timeline-right {
@@ -89,27 +92,20 @@ padding-left: 25%;
   right: 0;
   top: 0;
   bottom: 0;
-  width: calc(35% - 2rem);
+  width: var(--card-width);
 }
 
 // Cards
 .timeline-card {
   position: absolute;
   width: 100%;
-  max-width: 240px;
+  min-height: max-content; // short jobs never cut off their text
   box-sizing: border-box;
-overflow: hidden;
+  overflow: hidden;
   background-color: #232323;
   border: 1px solid #27272a;
-  border-left: 3px solid #3f8cbf;
   border-radius: 8px;
   padding: 1rem 1.1rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
-
-  &:hover {
-    border-color: #3f8cbf;
-    box-shadow: 0 0 16px rgba(63, 140, 191, 0.2);
-  }
 
   h3 {
     font-size: 0.9rem;
@@ -131,7 +127,8 @@ overflow: hidden;
 }
 
 .timeline-left .timeline-card {
-  right: 0;
+  width: calc((100% - (var(--lanes) - 1) * var(--card-gap)) / var(--lanes));
+  right: calc(var(--lane, 0) * (100% + var(--card-gap)) / var(--lanes)); // --lane set by timeline.js
   left: auto;
 }
 

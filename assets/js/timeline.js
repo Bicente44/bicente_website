@@ -2,7 +2,7 @@
   'use strict';
 
   const TIMELINE_HEIGHT = 800;
-  const MIN_HEIGHT = 80;
+  const MIN_HEIGHT = 96;
   const PADDING_TOP = 60;
 
   const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun',
@@ -69,13 +69,13 @@
     return lanes.length;
   }
 
-  function formatDates(card, start, cappedEnd, endRaw) {
+  function formatDates(card, start, end, endRaw) {
     const el = card.querySelector('.card-dates');
     if (!el) return;
     const startStr = MONTHS[start.getMonth()] + ' ' + start.getFullYear();
     const endStr = (!endRaw || endRaw.trim().toLowerCase() === 'present')
       ? 'Present'
-      : MONTHS[cappedEnd.getMonth()] + ' ' + cappedEnd.getFullYear();
+      : MONTHS[end.getMonth()] + ' ' + end.getFullYear();
     el.textContent = startStr + ' \u2013 ' + endStr;
   }
 
@@ -90,22 +90,19 @@
     const cappedEnd = end > now ? now : end;
     const topPx = dateToPx(cappedEnd);
     const heightPx = Math.max(dateToPx(start) - topPx, MIN_HEIGHT);
-    leftData.push({ card, start, cappedEnd, endRaw, topPx, bottomPx: topPx + heightPx });
+    leftData.push({ card, start, end, endRaw, topPx, bottomPx: topPx + heightPx });
   });
 
   leftData.sort(function (a, b) { return a.topPx - b.topPx; });
-  assignLanes(leftData);
+  const laneCount = assignLanes(leftData);
+  if (timeline && laneCount) timeline.style.setProperty('--lanes', laneCount);
 
   leftData.forEach(function (d) {
-  const CARD_WIDTH = 160;
-  d.card.style.top = d.topPx + 'px';
-  d.card.style.height = (d.bottomPx - d.topPx) + 'px';
-  d.card.style.width = CARD_WIDTH + 'px';
-  d.card.style.maxWidth = CARD_WIDTH + 'px';
-  d.card.style.right = (d.lane * (CARD_WIDTH + 8)) + 'px';
-  d.card.style.left = 'auto';
-  formatDates(d.card, d.start, d.cappedEnd, d.endRaw);
-});
+    d.card.style.top = d.topPx + 'px';
+    d.card.style.height = (d.bottomPx - d.topPx) + 'px';
+    d.card.style.setProperty('--lane', d.lane);
+    formatDates(d.card, d.start, d.end, d.endRaw);
+  });
 
   // Right column (education)
   document.querySelectorAll('.timeline-right .timeline-card').forEach(function (card) {
@@ -117,20 +114,25 @@
     const heightPx = Math.max(dateToPx(start) - topPx, MIN_HEIGHT);
     card.style.top = topPx + 'px';
     card.style.height = heightPx + 'px';
-    formatDates(card, start, cappedEnd, endRaw);
+    formatDates(card, start, end, endRaw);
   });
 
   // Year markers
   document.querySelectorAll('.timeline-year').forEach(function (marker) {
-  if (marker.dataset.year === 'present') {
-    marker.style.top = PADDING_TOP + 'px';
-    return;
-  }
+    if (marker.dataset.year === 'present') {
+      marker.style.top = PADDING_TOP + 'px';
+      return;
+    }
     const year = parseInt(marker.dataset.year);
     if (!year) return;
-    const markerDate = new Date(year, 0, 1);
-    if (markerDate > now) return;
-    marker.style.top = dateToPx(markerDate) + 'px';
+    // Label sits mid-year so it lines up with the year it names
+    const top = dateToPx(new Date(year, 6, 1));
+    // Too close to "Present" (or still in the future), so leave it out
+    if (top < PADDING_TOP + 30) {
+      marker.style.display = 'none';
+      return;
+    }
+    marker.style.top = top + 'px';
   });
 
   // Scroll animations
