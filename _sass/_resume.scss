@@ -10,19 +10,19 @@
   }
 }
 
-.resume-btn {
+.container-fluid .resume-btn {
   display: inline-block;
   padding: 0.55rem 1.6rem;
   border: 1px solid #3f8cbf;
   border-radius: 4px;
-  color: #3f8cbf;
+  color: #ffffff;
   text-decoration: none;
   font-size: 0.9rem;
   transition: background-color 0.2s, color 0.2s;
 
   &:hover {
     background-color: #3f8cbf;
-    color: #fff;
+    color: #ffffff;
   }
 }
 
